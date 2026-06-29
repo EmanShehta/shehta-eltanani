@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صدقة جارية — شحتة الطنانى | Shehta El-Tanani</title>
+  <meta name="description" content="موقع صدقة جارية على روح المرحوم شحتة الطنانى — تلاوة القرآن، الفاتحة، التسبيح، والاستغفار. An ongoing charity (sadaqah jariyah) in memory of Shehta El-Tanani." />
+  <meta name="theme-color" content="#0b3d2e" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="صدقة جارية على روح شحتة الطنانى" />
+  <meta property="og:description" content="شارك في الأعمال الصالحة التي يصل ثوابها إلى المرحوم شحتة الطنانى." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕌</text></svg>" />
+</head>
+<body>
+  <!-- Decorative top border -->
+  <div class="ornament-bar" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">۞</span>
+        <span class="brand-name" data-i18n="brand">صدقة جارية</span>
+      </div>
+      <nav class="nav" aria-label="main">
+        <a href="#deeds" data-i18n="nav.deeds">الأعمال</a>
+        <a href="#reader" data-i18n="nav.reader">المصحف</a>
+        <a href="#dua" data-i18n="nav.dua">الدعاء</a>
+        <a href="#guestbook" data-i18n="nav.guestbook">سجل الدعاء</a>
+        <a href="#about" data-i18n="nav.about">عنه</a>
+      </nav>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+        <span class="lang-toggle-text">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-portrait">
+        <img src="assets/portrait.jpg" alt="المرحوم شحتة الطنانى — Shehta El-Tanani" />
+      </div>
+      <p class="hero-eyebrow" data-i18n="hero.eyebrow">إلى روح المغفور له بإذن الله</p>
+      <h1 class="hero-name" lang="ar" dir="rtl">شحتة الطنانى</h1>
+      <p class="hero-name-en">Shehta El-Tanani</p>
+      <p class="hero-verse" lang="ar" dir="rtl">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+      <p class="hero-verse-tr" data-i18n="hero.verseTr">"Indeed, to Allah we belong and to Him we shall return."</p>
+      <p class="hero-lead" data-i18n="hero.lead">هذا الموقع صدقة جارية، نُهدي ثواب الأعمال الصالحة فيه إلى روحه الطاهرة. كل تلاوة، وكل تسبيحة، وكل استغفار — في ميزان حسناته بإذن الله.</p>
+      <a href="#deeds" class="btn btn-primary" data-i18n="hero.cta">ابدأ عملاً صالحاً</a>
+    </div>
+  </section>
+
+  <!-- Live tally strip -->
+  <section class="tally-strip">
+    <div class="container tally-grid">
+      <div class="tally"><span class="tally-num" data-total="total">0</span><span class="tally-label" data-i18n="tally.total">إجمالي الأعمال</span></div>
+      <div class="tally"><span class="tally-num" data-total="fatiha">0</span><span class="tally-label" data-i18n="tally.fatiha">الفاتحة</span></div>
+      <div class="tally"><span class="tally-num" data-total="tasbih">0</span><span class="tally-label" data-i18n="tally.tasbih">التسبيح</span></div>
+      <div class="tally"><span class="tally-num" data-total="istighfar">0</span><span class="tally-label" data-i18n="tally.istighfar">الاستغفار</span></div>
+      <div class="tally"><span class="tally-num" data-total="khatma">0</span><span class="tally-label" data-i18n="tally.khatma">ختمات القرآن</span></div>
+    </div>
+  </section>
+
+  <!-- Deeds -->
+  <main>
+    <section id="deeds" class="section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="deeds.title">أعمالٌ صالحة على روحه</h2>
+        <p class="section-sub" data-i18n="deeds.sub">اضغط مع كل ذِكر. يُحفظ عددك على جهازك تلقائياً.</p>
+
+        <div class="deeds-grid">
+
+          <!-- Tasbih counter (main) -->
+          <article class="card card-tasbih">
+            <div class="card-head">
+              <h3 data-i18n="tasbih.title">سُبحة الذِّكر</h3>
+              <span class="card-count" data-count="tasbih">0</span>
+            </div>
+            <div class="dhikr-display" lang="ar" dir="rtl">
+              <span id="tasbihPhrase">سُبْحَانَ اللَّهِ</span>
+            </div>
+            <p class="dhikr-tr" id="tasbihPhraseTr">Glory be to Allah</p>
+            <button class="tasbih-btn" data-count-btn="tasbih" type="button" aria-label="tasbih">
+              <span class="tasbih-ring"></span>
+              <span class="tasbih-plus">+1</span>
+            </button>
+            <div class="dhikr-switch" id="dhikrSwitch"></div>
+          </article>
+
+          <!-- Al-Fatiha -->
+          <article class="card">
+            <div class="card-head">
+              <h3 data-i18n="fatiha.title">قراءة الفاتحة</h3>
+              <span class="card-count" data-count="fatiha">0</span>
+            </div>
+            <p class="card-text" data-i18n="fatiha.text">اقرأ سورة الفاتحة وأهدِ ثوابها إليه، ثم سجّل قراءتك.</p>
+            <a href="#quran" class="link-soft" data-i18n="fatiha.read">اقرأ نص الفاتحة ↓</a>
+            <button class="btn btn-deed" data-count-btn="fatiha" type="button">
+              <span data-i18n="fatiha.btn">قرأتُ الفاتحة</span> <span class="btn-plus">+1</span>
+            </button>
+          </article>
+
+          <!-- Istighfar -->
+          <article class="card">
+            <div class="card-head">
+              <h3 data-i18n="istighfar.title">الاستغفار</h3>
+              <span class="card-count" data-count="istighfar">0</span>
+            </div>
+            <p class="dhikr-display sm" lang="ar" dir="rtl">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</p>
+            <p class="dhikr-tr" data-i18n="istighfar.tr">I seek forgiveness from Allah, the Most Great.</p>
+            <button class="btn btn-deed" data-count-btn="istighfar" type="button">
+              <span data-i18n="istighfar.btn">استغفرتُ له</span> <span class="btn-plus">+1</span>
+            </button>
+          </article>
+
+          <!-- Salawat -->
+          <article class="card">
+            <div class="card-head">
+              <h3 data-i18n="salawat.title">الصلاة على النبي ﷺ</h3>
+              <span class="card-count" data-count="salawat">0</span>
+            </div>
+            <p class="dhikr-display sm" lang="ar" dir="rtl">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد</p>
+            <p class="dhikr-tr" data-i18n="salawat.tr">O Allah, send blessings and peace upon our Prophet Muhammad.</p>
+            <button class="btn btn-deed" data-count-btn="salawat" type="button">
+              <span data-i18n="salawat.btn">صلّيتُ على النبي</span> <span class="btn-plus">+1</span>
+            </button>
+          </article>
+
+          <!-- Quran Khatma tracker -->
+          <article class="card card-wide">
+            <div class="card-head">
+              <h3 data-i18n="khatma.title">ختمة القرآن الكريم</h3>
+              <span class="card-count"><span data-count="khatma">0</span> <small data-i18n="khatma.unit">ختمة</small></span>
+            </div>
+            <p class="card-text" data-i18n="khatma.text">علّم على كل جزء بعد قراءته. عند إتمام الثلاثين جزءاً تُحتسب ختمة كاملة على روحه ويبدأ عدّ جديد.</p>
+            <div class="juz-grid" id="juzGrid" aria-label="Juz tracker"></div>
+            <div class="juz-actions">
+              <span class="juz-progress"><span id="juzDone">0</span>/30</span>
+              <button class="link-soft danger" id="juzReset" type="button" data-i18n="khatma.reset">إعادة التعليم</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Quran section -->
+    <section id="quran" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title" data-i18n="quran.title">سورة الفاتحة</h2>
+        <p class="section-sub" data-i18n="quran.sub">أمُّ الكتاب — نهدي ثوابها إلى روحه</p>
+
+        <div class="quran-frame">
+          <div class="basmala" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <ol class="ayat" lang="ar" dir="rtl">
+            <li>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</li>
+            <li>الرَّحْمَٰنِ الرَّحِيمِ</li>
+            <li>مَالِكِ يَوْمِ الدِّينِ</li>
+            <li>إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</li>
+            <li>اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ</li>
+            <li>صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</li>
+          </ol>
+          <p class="quran-translation" data-i18n="quran.translation">In the name of Allah, the Entirely Merciful, the Especially Merciful. All praise is due to Allah, Lord of all the worlds — the Entirely Merciful, the Especially Merciful, Sovereign of the Day of Recompense. It is You we worship and You we ask for help. Guide us to the straight path — the path of those upon whom You have bestowed favor, not of those who have earned anger nor of those who are astray.</p>
+          <button class="btn btn-primary center" data-count-btn="fatiha" type="button">
+            <span data-i18n="quran.dedicate">أهديتُ ثوابها إليه</span> <span class="btn-plus">+1</span>
+          </button>
+        </div>
+
+        <p class="quran-more" data-i18n="quran.more">
+          يُستحب أيضاً قراءة سورة "يس" وسورة "المُلك" والإكثار من الدعاء له.
+        </p>
+      </div>
+    </section>
+
+    <!-- Qur'an reader: Ya-Sin / Al-Mulk (embedded from quran.com) -->
+    <section id="reader" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title" data-i18n="reader.title">تلاوة سورة يس والمُلك</h2>
+        <p class="section-sub" data-i18n="reader.sub">اقرأ واستمع، وأهدِ الثواب إلى روحه</p>
+
+        <div class="reader-tabs" id="readerTabs" role="tablist">
+          <button class="reader-tab active" data-surah="36" type="button" role="tab" data-i18n="reader.yasin">سورة يس</button>
+          <button class="reader-tab" data-surah="67" type="button" role="tab" data-i18n="reader.mulk">سورة المُلك</button>
+        </div>
+
+        <div class="reader-frame-wrap">
+          <div class="reader-placeholder" id="readerPlaceholder">
+            <span class="reader-icon" aria-hidden="true">۞</span>
+            <button class="btn btn-primary" id="readerLoad" type="button" data-i18n="reader.load">افتح المصحف</button>
+            <p class="reader-hint" data-i18n="reader.hint">يُحمّل المصحف الكريم من موقع quran.com</p>
+          </div>
+          <iframe id="readerFrame" title="Qur'an reader" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+        </div>
+
+        <p class="center">
+          <a id="readerExternal" href="https://quran.com/36" target="_blank" rel="noopener" class="link-soft" data-i18n="reader.external">افتح في موقع quran.com ↗</a>
+        </p>
+
+        <button class="btn btn-primary center" data-count-btn="tilawa" type="button">
+          <span data-i18n="reader.dedicate">أتممتُ التلاوة وأهديتها إليه</span> <span class="btn-plus">+1</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dua section -->
+    <section id="dua" class="section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="dua.title">أدعية للمتوفى</h2>
+        <p class="section-sub" data-i18n="dua.sub">ادعُ له بظهر الغيب</p>
+
+        <div class="dua-grid" id="duaGrid"></div>
+      </div>
+    </section>
+
+    <!-- Guestbook: visitors leave a du'a -->
+    <section id="guestbook" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title" data-i18n="gb.title">سجل الدعاء</h2>
+        <p class="section-sub" data-i18n="gb.sub">اترك دعوةً له، تبقى ذكرى وأثراً طيباً</p>
+
+        <form class="gb-form" id="gbForm" autocomplete="off">
+          <input type="text" id="gbName" class="gb-input" maxlength="40" data-i18n-ph="gb.namePh" />
+          <textarea id="gbMsg" class="gb-input gb-textarea" rows="3" maxlength="280" required data-i18n-ph="gb.msgPh"></textarea>
+          <button type="submit" class="btn btn-primary" data-i18n="gb.submit">أضف دعوتك</button>
+        </form>
+        <p class="gb-note" data-i18n="gb.note">تُحفظ الدعوات حالياً على جهازك. يمكن لاحقاً ربطها بقاعدة بيانات لتظهر للجميع.</p>
+
+        <div class="gb-list" id="gbList"></div>
+      </div>
+    </section>
+
+    <!-- About / Memorial -->
+    <section id="about" class="section section-alt">
+      <div class="container about-inner">
+        <div class="about-portrait">
+          <img src="assets/portrait.jpg" alt="المرحوم شحتة الطنانى — Shehta El-Tanani" />
+        </div>
+        <div class="about-text">
+          <h2 class="section-title left" data-i18n="about.title">في ذكراه</h2>
+          <p class="about-body" data-i18n="about.body">
+            هنا يمكنك كتابة كلمات عن المرحوم شحتة الطنانى — سيرته، أخلاقه، وأثره الطيب في من حوله. عُرف بـ… (أكمل هذا الجزء بما يليق بذكراه الطيبة).
+          </p>
+          <p class="about-prayer" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَاجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Share -->
+    <section class="section share-section">
+      <div class="container center">
+        <h2 class="section-title" data-i18n="share.title">انشر الأجر</h2>
+        <p class="section-sub" data-i18n="share.sub">دلّ غيرك على الخير، فالدالُّ على الخير كفاعله.</p>
+        <div class="share-buttons">
+          <a id="shareWhatsApp" class="btn btn-share" target="_blank" rel="noopener" data-i18n="share.whatsapp">واتساب</a>
+          <button id="shareCopy" class="btn btn-share" type="button" data-i18n="share.copy">نسخ الرابط</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p lang="ar" dir="rtl" class="footer-dua">رحمك الله يا أبي وأسكنك فسيح جناته</p>
+      <p class="footer-note" data-i18n="footer.note">صُنع بحب — صدقة جارية على روح شحتة الطنانى</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
