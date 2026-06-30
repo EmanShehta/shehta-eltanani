@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صدقة جارية — شحتة الطنانى | Shehta El-Tanani</title>
+  <title>صدقة جارية — شحته الطنانى | Shehta El-Tanani</title>
   <meta name="description" content="موقع صدقة جارية على روح المرحوم شحتة الطنانى — تلاوة القرآن، الفاتحة، التسبيح، والاستغفار. An ongoing charity (sadaqah jariyah) in memory of Shehta El-Tanani." />
   <meta name="theme-color" content="#0b3d2e" />
 
@@ -46,9 +46,7 @@
   <section class="hero">
     <div class="hero-pattern" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <div class="hero-portrait">
-        <img src="assets/portrait.jpg" alt="المرحوم شحتة الطنانى — Shehta El-Tanani" />
-      </div>
+     
       <p class="hero-eyebrow" data-i18n="hero.eyebrow">إلى روح المغفور له بإذن الله</p>
       <h1 class="hero-name" lang="ar" dir="rtl">شحتة الطنانى</h1>
       <p class="hero-name-en">Shehta El-Tanani</p>
@@ -75,7 +73,6 @@
     <section id="deeds" class="section">
       <div class="container">
         <h2 class="section-title" data-i18n="deeds.title">أعمالٌ صالحة على روحه</h2>
-        <p class="section-sub" data-i18n="deeds.sub">اضغط مع كل ذِكر. يُحفظ عددك على جهازك تلقائياً.</p>
 
         <div class="deeds-grid">
 
@@ -193,12 +190,7 @@
         </div>
 
         <div class="reader-frame-wrap">
-          <div class="reader-placeholder" id="readerPlaceholder">
-            <span class="reader-icon" aria-hidden="true">۞</span>
-            <button class="btn btn-primary" id="readerLoad" type="button" data-i18n="reader.load">افتح المصحف</button>
-            <p class="reader-hint" data-i18n="reader.hint">يُحمّل المصحف الكريم من موقع quran.com</p>
-          </div>
-          <iframe id="readerFrame" title="Qur'an reader" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+          <iframe id="readerFrame" title="Qur'an reader" src="https://quran.com/36" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
 
         <p class="center">
@@ -232,6 +224,7 @@
           <textarea id="gbMsg" class="gb-input gb-textarea" rows="3" maxlength="280" required data-i18n-ph="gb.msgPh"></textarea>
           <button type="submit" class="btn btn-primary" data-i18n="gb.submit">أضف دعوتك</button>
         </form>
+        <p class="gb-success" id="gbSuccess" role="status" aria-live="polite" hidden></p>
         <p class="gb-note" data-i18n="gb.note">تُحفظ الدعوات حالياً على جهازك. يمكن لاحقاً ربطها بقاعدة بيانات لتظهر للجميع.</p>
 
         <div class="gb-list" id="gbList"></div>

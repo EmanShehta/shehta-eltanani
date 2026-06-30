@@ -140,6 +140,7 @@
       "gb.namePh": "اسمك (اختياري)", "gb.msgPh": "اكتب دعاءً للمرحوم…",
       "gb.submit": "أضف دعوتك",
       "gb.note": "تُحفظ الدعوات حالياً على جهازك. يمكن لاحقاً ربطها بقاعدة بيانات لتظهر للجميع.",
+      "gb.noteShared": "كل دعوة تُكتب هنا يراها جميع الزوّار. تقبّل الله منكم.",
       "gb.empty": "كن أول من يترك دعوةً له.", "gb.visitor": "زائر",
       "gb.added": "تقبّل الله دعاءك 🤲", "gb.now": "الآن",
       "hero.eyebrow": "إلى روح المغفور له بإذن الله",
@@ -186,6 +187,7 @@
       "gb.namePh": "Your name (optional)", "gb.msgPh": "Write a prayer for the deceased…",
       "gb.submit": "Add your prayer",
       "gb.note": "Prayers are currently saved on your device. They can later be connected to a database so everyone can see them.",
+      "gb.noteShared": "Every prayer written here is seen by all visitors. May Allah accept from you all.",
       "gb.empty": "Be the first to leave a prayer for him.", "gb.visitor": "Visitor",
       "gb.added": "May Allah accept your prayer 🤲", "gb.now": "just now",
       "hero.eyebrow": "In loving memory of",
@@ -446,23 +448,14 @@
      opens the Mushaf, keeping the page light.
      ------------------------------------------------------- */
   (function setupReader() {
-    var currentSurah = "36";
-    var loaded = false;
+    var currentSurah = "36";                       // Surah Ya-Sin opens by default
     var frame = document.getElementById("readerFrame");
-    var placeholder = document.getElementById("readerPlaceholder");
     var external = document.getElementById("readerExternal");
     var tabs = document.querySelectorAll(".reader-tab");
 
     function url(s) { return "https://quran.com/" + s; }
 
-    function showFrame() {
-      loaded = true;
-      frame.src = url(currentSurah);
-      frame.hidden = false;
-      placeholder.style.display = "none";
-    }
-
-    document.getElementById("readerLoad").addEventListener("click", showFrame);
+    if (frame && !frame.getAttribute("src")) frame.src = url(currentSurah);
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
@@ -470,7 +463,7 @@
         tabs.forEach(function (t2) { t2.classList.remove("active"); });
         tab.classList.add("active");
         external.href = url(currentSurah);
-        if (loaded) frame.src = url(currentSurah);
+        frame.src = url(currentSurah);
       });
     });
   })();
@@ -481,18 +474,74 @@
      GuestbookStore, so swapping localStorage for a shared
      backend later means changing only list()/add().
      ------------------------------------------------------- */
+  // SHARED GUESTBOOK CONFIG --------------------------------------------
+  //  To let EVERY visitor read everyone's prayers, create one free bin:
+  //   1) Go to https://jsonbin.io and sign up (free).
+  //   2) Create a bin whose content is exactly:   []
+  //   3) Open the bin → set it to PUBLIC (so visitors can read it).
+  //   4) From "API Keys", copy your Master Key.
+  //   5) From the bin URL/details, copy the Bin ID.
+  //   6) Paste both below.
+  //  Until these are filled in, prayers are saved only on this device.
+  // --------------------------------------------------------------------
+  var GB_CONFIG = {
+    binId: "6a430849f5f4af5e29448f0d",
+    masterKey: "$2a$10$yLEuewT02hgKySfkxPqPLOMlC9yTQbfwUjF6H3QkRLCTWMZgLm5re"
+  };
+
   var GuestbookStore = {
     _key: "shehta:guestbook",
-    list: function () {
-      try { return Promise.resolve(JSON.parse(localStorage.getItem(this._key)) || []); }
-      catch (e) { return Promise.resolve([]); }
+    _shared: function () { return !!(GB_CONFIG.binId && GB_CONFIG.masterKey); },
+    _api: function () { return "https://api.jsonbin.io/v3/b/" + GB_CONFIG.binId; },
+
+    _local: function () {
+      try { return JSON.parse(localStorage.getItem(this._key)) || []; }
+      catch (e) { return []; }
     },
+    _saveLocal: function (items) {
+      try { localStorage.setItem(this._key, JSON.stringify(items)); } catch (e) {}
+    },
+
+    // Read ALL prayers (everyone's). Falls back to the local cache offline.
+    list: function () {
+      var self = this;
+      if (!this._shared()) return Promise.resolve(this._local());
+      return fetch(this._api() + "/latest", {
+        headers: { "X-Master-Key": GB_CONFIG.masterKey, "X-Bin-Meta": "false" }
+      })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          // Accept either a raw array  []  or an object  { "prayers": [] }
+          var items = Array.isArray(data) ? data
+            : (data && Array.isArray(data.prayers) ? data.prayers
+            : (data && Array.isArray(data.record) ? data.record : []));
+          self._saveLocal(items);                 // cache for offline viewing
+          return items;
+        })
+        .catch(function () { return self._local(); });
+    },
+
+    // Append one prayer so everyone can see it (read-modify-write).
     add: function (entry) {
       var self = this;
+      if (!this._shared()) {
+        var loc = this._local(); loc.push(entry); this._saveLocal(loc);
+        return Promise.resolve(entry);
+      }
       return this.list().then(function (items) {
         items.push(entry);
-        localStorage.setItem(self._key, JSON.stringify(items));
-        return entry;
+        return fetch(self._api(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Master-Key": GB_CONFIG.masterKey },
+          body: JSON.stringify(items)
+        }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          self._saveLocal(items);
+          return entry;
+        }).catch(function () {
+          var loc = self._local(); loc.push(entry); self._saveLocal(loc);  // keep the visitor's own prayer
+          return entry;
+        });
       });
     }
   };
@@ -510,6 +559,8 @@
   function renderGuestbook() {
     var listEl = document.getElementById("gbList");
     if (!listEl) return;
+    var noteEl = document.querySelector(".gb-note");
+    if (noteEl) noteEl.textContent = t(GuestbookStore._shared() ? "gb.noteShared" : "gb.note");
     GuestbookStore.list().then(function (items) {
       listEl.innerHTML = "";
       if (!items.length) {
@@ -560,6 +611,13 @@
         msgEl.value = "";
         renderGuestbook();
         toast(t("gb.added"));
+        var ok = document.getElementById("gbSuccess");
+        if (ok) {
+          ok.textContent = t("gb.added");
+          ok.hidden = false;
+          clearTimeout(setupGuestbook._tm);
+          setupGuestbook._tm = setTimeout(function () { ok.hidden = true; }, 5000);
+        }
       });
     });
   })();
@@ -570,5 +628,11 @@
   buildJuzGrid();
   applyI18n();
   Store.init().then(refreshCounts);   // load the global shared totals, then show them
+
+  // When the shared guestbook is configured, poll so visitors see new
+  // prayers left by others without reloading the page.
+  if (GuestbookStore._shared()) {
+    setInterval(renderGuestbook, 30000);
+  }
 
 })();

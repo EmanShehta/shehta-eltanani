@@ -567,6 +567,17 @@ html[lang="en"] .reader-tab { font-family: var(--font-en-ui); font-size: 1rem; }
 }
 .gb-textarea { min-height: 90px; }
 .gb-form .btn { align-self: center; }
+.gb-success {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 0.6rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  background: rgba(11,61,46,0.08);
+  border: 1px solid var(--emerald-800);
+  color: var(--emerald-800);
+  font-weight: 600;
+}
 .gb-note { text-align: center; color: var(--ink-soft); font-size: 0.85rem; margin: 0 0 2rem; }
 
 .gb-list {
