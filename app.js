@@ -645,15 +645,33 @@
       try { sessionStorage.setItem("shehta:visited", "1"); } catch (e) {}
     }
 
+    // Smoothly count up from 0 to the real total.
+    function countUp(el, target) {
+      if (target <= 0) { el.textContent = fmt(0); return; }
+      var dur = 1400, start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);        // ease-out cubic
+        el.textContent = fmt(Math.round(eased * target));
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = fmt(target);
+      }
+      requestAnimationFrame(step);
+    }
+
     // First view in this session increments; later refreshes only read.
     fetch(base + (alreadyCounted ? "/" : "/up"))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         var n = j && typeof j.count === "number" ? j.count : 0;
-        numEl.textContent = fmt(n);
-        if (wrap) wrap.hidden = false;
+        if (wrap) {
+          wrap.hidden = false;
+          requestAnimationFrame(function () { wrap.classList.add("show"); });
+        }
+        countUp(numEl, n);
       })
-      .catch(function () { /* backend unreachable: keep the line hidden */ });
+      .catch(function () { /* backend unreachable: keep the badge hidden */ });
   })();
 
   buildJuzGrid();
