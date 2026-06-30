@@ -627,6 +627,16 @@ html[lang="en"] .reader-tab { font-family: var(--font-en-ui); font-size: 1rem; }
   margin: 0 0 0.5rem;
 }
 .footer-note { margin: 0; font-size: 0.9rem; }
+.footer-visits {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(248,244,234,0.65);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.footer-visits #visitCount { color: var(--gold-300); font-weight: 600; }
+.visits-icon { font-size: 0.95rem; }
 
 /* ---------- Toast ---------- */
 .toast {

@@ -172,6 +172,7 @@
       "share.title": "انشر الأجر", "share.sub": "دلّ غيرك على الخير، فالدالُّ على الخير كفاعله.",
       "share.whatsapp": "واتساب", "share.copy": "نسخ الرابط",
       "footer.note": "صُنع بحب — صدقة جارية على روح شحتة الطنانى",
+      "footer.visits": "زائر",
       "toast.saved": "تُقُبِّل بإذن الله 🤲", "toast.khatma": "ختمة كاملة على روحه — تقبل الله 🤍",
       "toast.copied": "تم نسخ الرابط", "toast.reset": "تمت إعادة التعليم"
     },
@@ -219,6 +220,7 @@
       "share.title": "Spread the reward", "share.sub": "Guide others to good — the one who guides to good is like the one who does it.",
       "share.whatsapp": "WhatsApp", "share.copy": "Copy link",
       "footer.note": "Made with love — an ongoing charity for the soul of Shehta El-Tanani",
+      "footer.visits": "visitors",
       "toast.saved": "May it be accepted 🤲", "toast.khatma": "A full Qur'an completion for his soul — may Allah accept 🤍",
       "toast.copied": "Link copied", "toast.reset": "Marks reset"
     }
@@ -625,6 +627,35 @@
   /* -------------------------------------------------------
      13) INIT
      ------------------------------------------------------- */
+  /* -------------------------------------------------------
+     VISITOR COUNTER — total visits to the site.
+     Uses the same free shared backend as the deeds. Each
+     visitor is counted once per browser session, so simple
+     page refreshes do not inflate the number.
+     ------------------------------------------------------- */
+  (function setupVisitorCounter() {
+    var numEl = document.getElementById("visitCount");
+    var wrap = document.getElementById("footerVisits");
+    if (!numEl) return;
+    var base = CONFIG.api + "/" + CONFIG.namespace + "/visits";
+
+    var alreadyCounted;
+    try { alreadyCounted = sessionStorage.getItem("shehta:visited"); } catch (e) { alreadyCounted = null; }
+    if (!alreadyCounted) {
+      try { sessionStorage.setItem("shehta:visited", "1"); } catch (e) {}
+    }
+
+    // First view in this session increments; later refreshes only read.
+    fetch(base + (alreadyCounted ? "/" : "/up"))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var n = j && typeof j.count === "number" ? j.count : 0;
+        numEl.textContent = fmt(n);
+        if (wrap) wrap.hidden = false;
+      })
+      .catch(function () { /* backend unreachable: keep the line hidden */ });
+  })();
+
   buildJuzGrid();
   applyI18n();
   Store.init().then(refreshCounts);   // load the global shared totals, then show them
